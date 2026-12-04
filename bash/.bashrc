@@ -140,3 +140,27 @@ set -o emacs
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# Android SDK
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH=$PATH:/opt/SEGGER/JLink
+
+# tools
+export PATH="/usr/bin/cmake/bin:${PATH}"
+export PATH="/opt/gcc/gcc-arm-none-eabi-10.3-2021.10/bin:${PATH}"
+
+# From nrfutil completion install
+[[ -r "${HOME}/.nrfutil/share/nrfutil-completion/scripts/bash/setup.bash" ]] && . "${HOME}/.nrfutil/share/nrfutil-completion/scripts/bash/setup.bash"
+
+complete -C /snap/bin/terraform terraform
+
+export WINDOWS_DESKTOP=/mnt/c/Users/noahd/OneDrive/Desktop
+
+
+# opencode
+export PATH=/home/noah/.opencode/bin:$PATH
+
+# Machine-specific and work settings that stay out of this public repo
+[ -f "$HOME/.bashrc_local" ] && . "$HOME/.bashrc_local"

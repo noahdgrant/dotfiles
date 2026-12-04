@@ -1,22 +1,80 @@
+[user]
+    name = Noah Grant
+    email = noahdgrant@gmail.com
+
 [alias]
     co = checkout
     st = status
     magic = log --all --graph --decorate --oneline
     ncommits = rev-list --count HEAD # ^<branch name>
+
+[commit]
+    template = ~/.config/git/template
+
 [core]
     editor = nvim
+    autocrlf = input  # keep newlines as in input
+    whitespace = error  # treat trailing whitespace as errors
+    preloadindex = true
+    fscache = true
+    filemode = false
+
 [credential]
     helper = cache
+
+[diff]
+    renames = copies  # detect copies as renames in diffs
+
 [include]
     path = ~/.gitconfig_local
+
 [init]
     defaultBranch = main
+
+[interactive]
+    singlekey = true
+
 [safe]
     directory = /var/www/html
-[user]
-    name = Noah Grant
-    email = noahdgrant@gmail.com
+
+[status]
+    showStash = true
+    showUntrackedFiles = all  # show individual untracked files
+
 [pull]
     rebase = true
+
+[push]
+    autoSetupRemote = true  # easier to push new branches
+    default = current  # push only current branch by default
+    followTags = true  # push also tags
+
+[rebase]
+    autoStash = true
+
+[remote "origin"]
+    prune = true
+
 [rerere]
     enabled = true
+
+# URL shortcuts
+[url "git@github.com:"]
+    insteadOf = "gh:"
+
+[url "git@github.com:noahdgrant"]
+    insteadOf = "me:"
+
+[url "git@github.com:Prevasum"]
+    insteadOf = "prevasum:"
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+
+# This MUST be at the end of the file
+[includeIf "gitdir:~/prevasum/"]
+    path = ~/prevasum/.gitconfig-prevasum
