@@ -14,7 +14,7 @@
 [core]
     editor = nvim
     autocrlf = input  # keep newlines as in input
-    whitespace = error  # treat trailing whitespace as errors
+    whitespace = trailing-space,space-before-tab  # flag trailing whitespace and spaces before tabs
     preloadindex = true
     fscache = true
     filemode = false
