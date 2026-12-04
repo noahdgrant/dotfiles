@@ -148,7 +148,6 @@ export PATH=$PATH:$ANDROID_HOME/platform-tools
 export PATH=$PATH:/opt/SEGGER/JLink
 
 # tools
-export PATH="/usr/bin/cmake/bin:${PATH}"
 export PATH="/opt/gcc/gcc-arm-none-eabi-10.3-2021.10/bin:${PATH}"
 
 # From nrfutil completion install

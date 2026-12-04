@@ -26,7 +26,8 @@ vim.keymap.set("n", "<leader>ff", function()
     require("conform").format({ async = true })
 end, { desc = "[f]ormat [f]ile" })
 
--- Installs the formatters above through mason
+-- Installs the formatters above (and other non-LSP tools) through mason
 require("mason-tool-installer").setup({
-    ensure_installed = { "stylua", "black", "isort", "clang-format" },
+    -- tree-sitter-cli builds treesitter parsers (see treesitter.lua)
+    ensure_installed = { "stylua", "black", "isort", "clang-format", "tree-sitter-cli" },
 })
