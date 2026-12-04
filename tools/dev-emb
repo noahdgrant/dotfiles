@@ -1,0 +1,42 @@
+#!/bin/bash
+
+WORKSPACE_PATH="~/prevasum/embedded-workspace"
+
+SESH="dev-emb"
+
+tmux has-session -t $SESH 2>/dev/null
+
+if [ $? != 0 ]; then
+    tmux new-session -d -s $SESH -n "home"
+    tmux send-keys -t $SESH:home "cd ~" C-m
+    tmux send-keys -t $SESH:home "clear" C-m
+
+    tmux new-window -t $SESH -n "app"
+    tmux send-keys -t $SESH:app "cd $WORKSPACE_PATH" C-m
+    tmux send-keys -t $SESH:app "source $WORKSPACE_PATH/firmware/.venv/bin/activate" C-m
+    tmux send-keys -t $SESH:app "source ./zephyr/zephyr-env.sh" C-m
+    tmux send-keys -t $SESH:app "cd ./firmware" C-m
+    tmux send-keys -t $SESH:app "clear" C-m
+
+    tmux new-window -t $SESH -n "code"
+    tmux send-keys -t $SESH:code "cd $WORKSPACE_PATH/firmware" C-m
+    tmux send-keys -t $SESH:code "nvim" C-m
+
+    tmux new-window -t $SESH -n "ai"
+    tmux send-keys -t $SESH:ai "cd $WORKSPACE_PATH" C-m
+    tmux send-keys -t $SESH:ai "source $WORKSPACE_PATH/firmware/.venv/bin/activate" C-m
+    tmux send-keys -t $SESH:ai "source ./zephyr/zephyr-env.sh" C-m
+    tmux send-keys -t $SESH:ai "cd ./firmware" C-m
+    tmux send-keys -t $SESH:ai "clear" C-m
+    tmux send-keys -t $SESH:ai "claude" C-m
+
+    tmux new-window -t $SESH -n "workspace"
+    tmux send-keys -t $SESH:workspace "cd $WORKSPACE_PATH" C-m
+    tmux send-keys -t $SESH:workspace "source $WORKSPACE_PATH/firmware/.venv/bin/activate" C-m
+    tmux send-keys -t $SESH:workspace "source ./zephyr/zephyr-env.sh" C-m
+    tmux send-keys -t $SESH:workspace "clear" C-m
+
+    tmux select-window -t $SESH:app
+fi
+
+tmux attach-session -t $SESH
