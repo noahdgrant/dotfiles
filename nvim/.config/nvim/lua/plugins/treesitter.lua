@@ -18,6 +18,8 @@ ts.install({
     "python",
     "query",
     "rust",
+    "terraform",
+    "hcl",
     "toml",
     "vim",
     "vimdoc",

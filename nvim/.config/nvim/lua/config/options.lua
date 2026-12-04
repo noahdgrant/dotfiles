@@ -53,6 +53,17 @@ vim.opt.showmode = false
 
 vim.g.have_nerd_font = true
 
+-- Treat every .tf file as Terraform. Neovim guesses from the contents, and an
+-- empty new file is otherwise detected as TinyFugue ("tf").
+vim.filetype.add({ extension = { tf = "terraform" } })
+
+-- None of my plugins are remote plugins, so skip loading the language providers
+-- (also silences their :checkhealth warnings)
+vim.g.loaded_node_provider = 0
+vim.g.loaded_perl_provider = 0
+vim.g.loaded_python3_provider = 0
+vim.g.loaded_ruby_provider = 0
+
 -- Rounded borders on all floating windows (hover, diagnostics, signature help)
 vim.opt.winborder = "rounded"
 
