@@ -9,8 +9,7 @@ vim.keymap.set("n", "<space>x", ":.lua<CR>")
 -- execute current highlighted lines
 vim.keymap.set("v", "<space>x", ":lua<CR>")
 
-vim.keymap.set("n", "<leader>od", vim.cmd.Ex, { desc = "[o]pen [d]irectory" })
-vim.keymap.set("n", "<leader>cd", vim.cmd.Rex, { desc = "[c]lose [d]irectory" })
+-- <leader>od / <leader>cd (open/close directory) are set in plugins/oil.lua
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "move highlighted line(s) up" })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "move highlighted line(s) down" })
@@ -26,8 +25,12 @@ vim.keymap.set("n", "<leader>sh", vim.cmd.vsp, { desc = "[s]plit window [h]orizo
 vim.keymap.set("n", "<leader>sv", vim.cmd.sp, { desc = "[s]plit window [v]ertically" })
 
 vim.keymap.set("n", "<leader>dt", vim.diagnostic.setloclist, { desc = "toggle diagnostics" })
-vim.keymap.set("n", "<leader>dn", vim.diagnostic.goto_next, { desc = "next diagnostic" })
-vim.keymap.set("n", "<leader>dp", vim.diagnostic.goto_prev, { desc = "previous diagnostic" })
+vim.keymap.set("n", "<leader>dn", function()
+    vim.diagnostic.jump({ count = 1, float = true })
+end, { desc = "next diagnostic" })
+vim.keymap.set("n", "<leader>dp", function()
+    vim.diagnostic.jump({ count = -1, float = true })
+end, { desc = "previous diagnostic" })
 
 -- :cdo <something> (can be used to do something to each item in the quickfix list)
 vim.keymap.set("n", "<leader>qu", vim.diagnostic.setqflist, { desc = "update quickfix list with diagnostics" })
