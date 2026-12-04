@@ -14,15 +14,16 @@ require("config.options")
 require("config.keymaps")
 require("config.auto-commands")
 
--- Order matters: colorscheme first; mason before LSP and formatters;
--- blink before LSP so its completion capabilities are registered first.
+-- Order matters: colorscheme first; blink before LSP so its completion
+-- capabilities are registered first; treesitter after lsp/conform because it
+-- needs Mason's tools (the tree-sitter CLI) on PATH.
 for _, name in ipairs({
     "colorscheme",
     "icons",
-    "treesitter",
     "blink",
     "lsp",
     "conform",
+    "treesitter",
     "telescope",
     "undotree",
     "harpoon",

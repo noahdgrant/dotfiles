@@ -1,12 +1,14 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter
 -- The `main` branch is the maintained rewrite (`master` is frozen). It only
 -- installs parsers; highlighting and indent are turned on per buffer below.
--- Needs the `tree-sitter` CLI on PATH to build parsers.
+--
+-- Building parsers needs the `tree-sitter` CLI. Mason installs it (see conform.lua),
+-- so this file must load after Mason has put its tools on PATH.
 vim.pack.add({ { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" } })
 
 local ts = require("nvim-treesitter")
 
-ts.install({
+local parsers = {
     "bash",
     "c",
     "cpp",
@@ -24,7 +26,26 @@ ts.install({
     "vim",
     "vimdoc",
     "yaml",
-})
+}
+
+local function has_cli()
+    return vim.fn.executable("tree-sitter") == 1
+end
+
+if has_cli() then
+    ts.install(parsers)
+else
+    -- First launch on a new machine: Mason is still installing the CLI.
+    -- Build the parsers as soon as it's done.
+    require("mason-registry"):on(
+        "package:install:success",
+        vim.schedule_wrap(function(pkg)
+            if pkg.name == "tree-sitter-cli" then
+                ts.install(parsers)
+            end
+        end)
+    )
+end
 
 vim.api.nvim_create_autocmd("FileType", {
     group = vim.api.nvim_create_augroup("custom-treesitter", { clear = true }),
@@ -36,7 +57,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
         -- Install missing parsers on demand
         if not vim.list_contains(ts.get_installed(), lang) then
-            if not vim.list_contains(ts.get_available(), lang) then
+            if not has_cli() or not vim.list_contains(ts.get_available(), lang) then
                 return
             end
             ts.install(lang):await(function()
