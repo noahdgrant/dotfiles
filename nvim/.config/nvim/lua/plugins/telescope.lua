@@ -1,42 +1,36 @@
 -- https://github.com/nvim-telescope/telescope.nvim
-return {
-    "nvim-telescope/telescope.nvim",
-    branch = "0.1.x",
-    dependencies = {
-        "nvim-lua/plenary.nvim",
-        {
-            "nvim-telescope/telescope-fzf-native.nvim",
-            build = "make",
-        },
-    },
-    config = function()
-        require("telescope").setup({
-            extentions = { fzf = {} },
-        })
+vim.pack.add({
+    "https://github.com/nvim-lua/plenary.nvim",
+    { src = "https://github.com/nvim-telescope/telescope.nvim", version = vim.version.range("*") },
+    -- Built with `make` by the hook in config/pack-hooks.lua
+    "https://github.com/nvim-telescope/telescope-fzf-native.nvim",
+})
 
-        require("telescope").load_extension("fzf")
+require("telescope").setup({
+    extensions = { fzf = {} },
+})
 
-        local builtin = require("telescope.builtin")
+require("telescope").load_extension("fzf")
 
-        -- Ctrl + x (go to selection in vertical split)
-        -- Ctrl + v (go to selection in horizontal split)
-        -- Ctrl + u (scroll up in preview window)
-        -- Ctrl + d (scroll down in preview window)
-        -- Ctrl + q (puts results into quickfix list)
+local builtin = require("telescope.builtin")
 
-        vim.keymap.set("n", "<leader>fd", builtin.find_files, { desc = "[f]ind [d]irectory" })
-        vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "[f]ind [g]it files" })
-        vim.keymap.set("n", "<leader>ft", builtin.grep_string, { desc = "[f]ind [t]his" })
-        vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "[f]ind [s]ymbol" })
-        vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "[f]ind [h]elp tags" })
-        vim.keymap.set("n", "<leader>fm", builtin.man_pages, { desc = "[f]ind [m]anual pages" })
-        vim.keymap.set("n", "<leader>fb", builtin.current_buffer_fuzzy_find, { desc = "[f]ind [b]uffer" })
-        vim.keymap.set("n", "<leader>fc", function()
-            require("telescope.builtin").find_files({
-                cwd = vim.fn.stdpath("config"),
-            })
-        end, { desc = "[f]ind [c]onfig - searches neovim config" })
+-- Ctrl + x (go to selection in vertical split)
+-- Ctrl + v (go to selection in horizontal split)
+-- Ctrl + u (scroll up in preview window)
+-- Ctrl + d (scroll down in preview window)
+-- Ctrl + q (puts results into quickfix list)
 
-        require("telescope.multigrep").setup()
-    end,
-}
+vim.keymap.set("n", "<leader>fd", builtin.find_files, { desc = "[f]ind [d]irectory" })
+vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "[f]ind [g]it files" })
+vim.keymap.set("n", "<leader>ft", builtin.grep_string, { desc = "[f]ind [t]his" })
+vim.keymap.set("n", "<leader>fs", builtin.live_grep, { desc = "[f]ind [s]ymbol" })
+vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "[f]ind [h]elp tags" })
+vim.keymap.set("n", "<leader>fm", builtin.man_pages, { desc = "[f]ind [m]anual pages" })
+vim.keymap.set("n", "<leader>fb", builtin.current_buffer_fuzzy_find, { desc = "[f]ind [b]uffer" })
+vim.keymap.set("n", "<leader>fc", function()
+    builtin.find_files({
+        cwd = vim.fn.stdpath("config"),
+    })
+end, { desc = "[f]ind [c]onfig - searches neovim config" })
+
+require("telescope.multigrep").setup()

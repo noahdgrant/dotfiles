@@ -53,6 +53,16 @@ vim.opt.showmode = false
 
 vim.g.have_nerd_font = true
 
+-- Rounded borders on all floating windows (hover, diagnostics, signature help)
+vim.opt.winborder = "rounded"
+
+-- Show diagnostic messages as virtual text at the end of the line
+vim.diagnostic.config({
+    virtual_text = true,
+    severity_sort = true,
+    float = { source = true },
+})
+
 -- Turn off "auto comment next line"
 local autocmd = vim.api.nvim_create_autocmd
 local augroup = vim.api.nvim_create_augroup

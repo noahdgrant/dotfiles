@@ -1,4 +1,2 @@
-return {
-	"nvim-tree/nvim-web-devicons",
-	lazy = true,
-}
+-- https://github.com/nvim-tree/nvim-web-devicons
+vim.pack.add({ "https://github.com/nvim-tree/nvim-web-devicons" })
