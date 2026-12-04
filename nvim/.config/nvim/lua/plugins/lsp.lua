@@ -25,6 +25,23 @@ vim.pack.add({
 
 require("mason").setup()
 
+-- Mason builds Python tools (pylsp, black, isort...) on the first `python3` on PATH.
+-- With a project venv active that is the venv's interpreter, and the tools break
+-- once that venv is deleted. Warn before installing or updating from inside one.
+vim.api.nvim_create_autocmd("FileType", {
+    group = vim.api.nvim_create_augroup("custom-mason-venv-warning", { clear = true }),
+    pattern = "mason",
+    callback = function()
+        if vim.env.VIRTUAL_ENV then
+            vim.notify(
+                "A Python venv is active (" .. vim.env.VIRTUAL_ENV .. ").\n"
+                    .. "Mason would build Python tools on it. Deactivate it and restart Neovim before installing or updating.",
+                vim.log.levels.WARN
+            )
+        end
+    end,
+})
+
 -- Lua types for the Neovim API in config/plugin files (only acts on Lua buffers)
 require("lazydev").setup({
     library = {
@@ -91,6 +108,8 @@ require("mason-lspconfig").setup({
         "ruff",
         "rust_analyzer",
         "taplo",
+        "terraformls",
+        "tflint",
         "yamlls",
     },
     automatic_enable = {
