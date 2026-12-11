@@ -15,7 +15,7 @@ OPTIONAL_SECTIONS=(i3 extras android)
 ZEPHYR_SDK_VERSION=0.17.0
 ARM_GCC_VERSION=10.3-2021.10
 NVM_VERSION=0.41.0
-KICAD_PPA=ppa:kicad/kicad-10.0-releases
+KICAD_PPA=ppa:kicad/kicad-9.0-releases
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
 
