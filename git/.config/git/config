@@ -78,3 +78,8 @@
 # This MUST be at the end of the file
 [includeIf "gitdir:~/prevasum/"]
     path = ~/prevasum/.gitconfig-prevasum
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

@@ -163,3 +163,6 @@ export PATH=/home/noah/.opencode/bin:$PATH
 
 # Machine-specific and work settings that stay out of this public repo
 [ -f "$HOME/.bashrc_local" ] && . "$HOME/.bashrc_local"
+
+# shared Rust compile cache across worktrees (see laptop-cleanup skill)
+export SCCACHE_CACHE_SIZE=15G
