@@ -2,50 +2,34 @@
 
 This directory contains the dotfiles for my system
 
-## Requirements
+## Installation
 
-Ensure you have the following installed on your system
-
-### Git
+On a fresh Ubuntu desktop (24.04 LTS or newer, x86_64):
 
 ```bash
 $ sudo apt install git
-```
-
-## Installation
-
-First, check out the dotfiles repo in your `$HOME` directory using Git
-
-```bash
 $ git clone https://github.com/noahdgrant/dotfiles.git ~/.dotfiles
-$ cd ~/.dotfiles
+$ ~/.dotfiles/scripts/install.sh
 ```
 
-Next, run the setup script to install other useful tools
+The script installs the tools, then links the dotfiles with GNU Stow. An existing
+file that is in the way is renamed to `<name>.pre-dotfiles`. It is safe to run
+again.
+
+Run only some sections by naming them. `--list` shows them all:
 
 ```bash
-$ cd scripts/
-$ chmod +x setup.sh
-$ ./setup.sh
+$ ~/.dotfiles/scripts/install.sh rust embedded
+$ ~/.dotfiles/scripts/install.sh --list
 ```
 
-Then use GNU Stow to create symlinks. Don't link the `scripts/` directory
+`i3`, `extras` and `android` only run when you name them.
 
-```bash
-$ cd ~/.dotfiles/
-$ stow <package>
-```
-
-Restart the terminal for the changes to take affect
-
-### Font
-
-Download and install the JetBrains Mono Nerd Font
-- https://www.jetbrains.com/lp/mono/#how-to-install
+Log out and back in when it finishes.
 
 ### Tmux
 
-Start tmux and press `C-a + I` to install packages
+Start tmux and press `M-a + I` (Alt-a, then Shift-i) to install plugins
 
 ### Neovim
 
