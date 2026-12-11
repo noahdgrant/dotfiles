@@ -45,7 +45,7 @@ bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOU
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec ghostty
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -218,10 +218,10 @@ bindsym $mod+Shift+x exec i3lock --color "$bg-color"
 
 # Automatically open apps to certain windows on startup
 assign [class="Google-chrome" instance="email"] $ws1
-assign [class="kitty"] $ws2
+assign [class="(?i)ghostty"] $ws2
 assign [class="Google-chrome" instance="web"] $ws3
 exec --no-startup-id google-chrome --profile-directory="Profile 1" --app="https://mail.google.com" --class="email"
-exec --no-startup-id kitty
+exec --no-startup-id ghostty
 exec --no-startup-id google-chrome --profile-directory="Profile 2" --class="web"
 
 # The following can be used to make the media controls work with i3

@@ -99,7 +99,7 @@ install_dotfiles() {
     chmod 700 "$HOME/.ssh"
 
     local pkg tool
-    for pkg in bash shell git ssh tmux nvim kitty vim; do
+    for pkg in bash shell git ssh tmux nvim ghostty vim; do
         link_package "$pkg"
     done
     for tool in dev-env dev-emb; do
@@ -256,7 +256,8 @@ install_ai() {
 }
 
 install_desktop() {
-    apt_install kitty vlc fontconfig software-properties-common
+    apt_install vlc fontconfig software-properties-common
+    snap_install ghostty --classic
 
     if ! { sudo add-apt-repository -y "$KICAD_PPA" && sudo apt-get update; }; then
         sudo add-apt-repository -y --remove "$KICAD_PPA"
@@ -303,6 +304,7 @@ install_desktop() {
 install_i3() {
     apt_install i3 i3blocks i3lock xss-lock dex suckless-tools network-manager-gnome \
         pulseaudio-utils stow
+    snap_install ghostty --classic
     mkdir -p "$HOME/.config"
     link_package i3
 }
