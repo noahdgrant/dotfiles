@@ -128,14 +128,14 @@ parse_git_branch() {
 export PS1="\u@\h \[\e[32m\]\w \[\e[36m\]\$(parse_git_branch)\[\e[00m\]$ "
 
 # default editor
-export EDITOR=/usr/local/bin/nvim
+export EDITOR=nvim
 
 # vim mode
 # set -o vi
 set -o emacs
 
 # Add Rust Cargo to path
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -153,13 +153,11 @@ export PATH="/opt/gcc/gcc-arm-none-eabi-10.3-2021.10/bin:${PATH}"
 # From nrfutil completion install
 [[ -r "${HOME}/.nrfutil/share/nrfutil-completion/scripts/bash/setup.bash" ]] && . "${HOME}/.nrfutil/share/nrfutil-completion/scripts/bash/setup.bash"
 
-complete -C /snap/bin/terraform terraform
-
-export WINDOWS_DESKTOP=/mnt/c/Users/noahd/OneDrive/Desktop
+command -v terraform >/dev/null && complete -C terraform terraform
 
 
 # opencode
-export PATH=/home/noah/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # Machine-specific and work settings that stay out of this public repo
 [ -f "$HOME/.bashrc_local" ] && . "$HOME/.bashrc_local"

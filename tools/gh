@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run gh as the account the current repo's git config names, if it names one.
+real=/usr/bin/gh
+if [ -z "${GH_TOKEN:-}" ] && [ "${1:-}" != auth ]; then
+    if account=$(git config --get gh.account); then
+        GH_TOKEN=$("$real" auth token --user "$account") || exit 1
+        export GH_TOKEN
+    fi
+fi
+exec "$real" "$@"

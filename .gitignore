@@ -1,0 +1,2 @@
+# tmux plugins are installed here, since ~/.config/tmux links into the repo
+tmux/.config/tmux/plugins/

@@ -10,15 +10,15 @@ if [ $? != 0 ]; then
     tmux send-keys -t $SESH:home "clear" C-m
 
     tmux new-window -t $SESH -n "root"
-    tmux send-keys -t $SESH:root "source venv" C-m
+    tmux send-keys -t $SESH:root "[ -d .venv ] && source .venv/bin/activate" C-m
     tmux send-keys -t $SESH:root "clear" C-m
 
     tmux new-window -t $SESH -n "code"
-    tmux send-keys -t $SESH:code "source venv" C-m
+    tmux send-keys -t $SESH:code "[ -d .venv ] && source .venv/bin/activate" C-m
     tmux send-keys -t $SESH:code "nvim" C-m
 
     tmux new-window -t $SESH -n "ai"
-    tmux send-keys -t $SESH:ai "source venv" C-m
+    tmux send-keys -t $SESH:ai "[ -d .venv ] && source .venv/bin/activate" C-m
     tmux send-keys -t $SESH:ai "claude" C-m
 
     tmux select-window -t $SESH:root
